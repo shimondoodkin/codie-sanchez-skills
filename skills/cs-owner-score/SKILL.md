@@ -34,7 +34,8 @@ Find out whether the owner owns a business or is owned by it, and choose **only 
 
 - The owner's answers.
 - `output/OWNER_SCORE.md` from a previous run, if present (rescore mode).
-- Optional context in `input/` (P&L, org chart, calendar export).
+- Optional context in `input/` (P&L, org chart, calendar export, `DATA.md`).
+- `output/REVIEW.md` and `output/ledger/` from `cs-review`, if present: use check results to answer rubric statements, citing the check ID.
 
 ## Core Outcome
 

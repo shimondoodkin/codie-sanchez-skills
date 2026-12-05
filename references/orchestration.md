@@ -7,6 +7,7 @@ Read by `codie-orchestrator` (agent and entry skill). Subagents read only the br
 | Phase | Book order | Skill | Output |
 |---|---|---|---|
 | Diagnose | intro | cs-owner-score | OWNER_SCORE.md |
+| Review (loop) | all | cs-review | REVIEW.md, DATA_REQUEST.md, ledger/ |
 | Orient | 1 Pricing | cs-pricing | PRICING.md |
 | Orient | 2 Persona | cs-persona | PERSONA.md |
 | Orient | 3 Problem | cs-problem | PROBLEM.md |
@@ -41,7 +42,7 @@ The book presents Pricing first, but its pricing method needs the buyer (Persona
 | `sub-machine` | cs-people, cs-promote, cs-process | PEOPLE.md, PROMOTE.md, PROCESS.md |
 | `sub-net` | cs-predicament, cs-path, cs-protect | PREDICAMENT.md, PATH.md, PROTECT.md |
 
-`cs-owner-score` is run by the orchestrator itself in the conversation, because it is an interview.
+`cs-owner-score` and `cs-review` are run by the orchestrator itself in the conversation: the score is an interview, and the review owns the ledger that every cycle reads and updates.
 
 ## Routes ("small question = small workflow")
 
@@ -50,9 +51,21 @@ The book presents Pricing first, but its pricing method needs the buyer (Persona
 | **Focused** | names one P: "my prices are too low", "we need a sales system", "help me hire a GM", "should I sell?" | Load only that skill. No subagents, no OWNER_PLAN.md unless asked. |
 | **Checkup** (default when unsure) | "I'm stuck", "I'm working all the time", "where do I start?" | cs-owner-score in chat → pick the two weakest P's → run them (Orient rule below) → OWNER_PLAN.md. |
 | **Rescore** | "it's been 90 days", "rescore me", an existing `output/OWNER_SCORE.md` | cs-owner-score again, compare with the previous score, pick the next two → OWNER_PLAN.md. |
+| **Review** (cyclic) | "run the weekly / monthly review", "check our numbers", "what data do you need", a scheduled run | cs-review with scope `due` (or the P's named, or `all`). Writes REVIEW.md, DATA_REQUEST.md and the ledger. Run a P skill only if the owner asks after seeing the results. |
 | **Full build** | explicitly asks for all twelve | All four subagents in dependency order → OWNER_PLAN.md. Warn that the book advises two at a time. |
 
 **Orient rule.** If either of the two weakest P's is an Orient P, run the Orient skills in dependency order up to and including it (earlier Orient outputs it needs), then the other weak P. If both are in Work or Net, run just those two (plus any skill whose output they read, only if it is missing).
+
+## The ledger (memory between cycles)
+
+`<workspace_root>/output/ledger/` is owned by `cs-review`:
+
+- `CHECKS.md` — the last and previous result and key value of every check, so trends and due dates work.
+- `WATCHLIST.md` — open fails and watches, missing data with cycle counters, commitments and handoffs with due dates, owner-approved threshold overrides, items marked `not tracked`, next review dates.
+- `METRICS.md` — every value used, by date and data ID, for trends.
+- `REVIEW_LOG.md` — one entry per review.
+
+A Checkup or Rescore reads the ledger and the latest REVIEW.md if they exist, so scoring uses numbers instead of memory. After a Checkup, the commitments in OWNER_PLAN.md are what the next review checks.
 
 ## Brief for a subagent
 

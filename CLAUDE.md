@@ -33,8 +33,9 @@ An unofficial skill library based on the twelve P's of Codie Sanchez's book *Own
 ## Architecture
 
 - **Skills** (`skills/<name>/SKILL.md`): standalone, user-invocable, frontmatter `name` + `description`. `cs-owner-score` plus one skill per P (`cs-pricing`, `cs-persona`, `cs-problem`, `cs-product`, `cs-profit`, `cs-pitch`, `cs-people`, `cs-promote`, `cs-process`, `cs-predicament`, `cs-path`, `cs-protect`). Each method skill writes one UPPERCASE file in `output/`, starts with the shared **Evidence & Authority Preflight** block (identical text; `codie-orchestrator` does not carry it) and ends with a signed commitment and a team handoff.
-- **Agents** (`agents/<name>.md`): `codie-orchestrator` (entry point; runs `cs-owner-score` itself) and four internal phase subagents. Frontmatter: `name`, `description`, `tools`, `model`.
-- **References** (`references/`): `key-points.md` (the book's method in our own words), `evidence-and-advice.md` (labels, unknowns, not-advice note), `orchestration.md` (P table, dependency order, routes, brief format, OWNER_PLAN sections).
+- **Review loop**: `cs-review` evaluates the checks in `references/checklist.md` (benchmarks, data catalog D01–D42, checks per P) for one P, several, all or those due, reports missing data and keeps a ledger in `output/ledger/` (check results, watchlist, metrics history, review log) so cyclic runs remember open issues and re-request missing data.
+- **Agents** (`agents/<name>.md`): `codie-orchestrator` (entry point; runs `cs-owner-score` and `cs-review` itself) and four internal phase subagents. Frontmatter: `name`, `description`, `tools`, `model`.
+- **References** (`references/`): `key-points.md` (the book's method in our own words), `evidence-and-advice.md` (labels, unknowns, not-advice note), `orchestration.md` (P table, dependency order, routes, ledger, brief format, OWNER_PLAN sections), `checklist.md` (data catalog and checks).
 
 ### Pipeline
 
@@ -48,13 +49,14 @@ The book's loop is score → fix the two weakest P's for 90 days → rescore; th
 
 ### Output
 
-Everything generated goes to `output/` (ships with `.gitkeep` only). The orchestrator writes `output/OWNER_SCORE.md` and `output/OWNER_PLAN.md`.
+Everything generated goes to `output/` (ships with `.gitkeep` only). The orchestrator writes `output/OWNER_SCORE.md` and `output/OWNER_PLAN.md`; `cs-review` writes `output/REVIEW.md`, `output/DATA_REQUEST.md` and `output/ledger/`.
 
 ## Rules for editing
 
 - **Copyright:** paraphrase the book's methods in your own words. Framework names are fine as labels; never paste passages, worksheets or scripts from the book.
 - **Paths:** skills and agents reference packaged files as `<plugin_root>/...`, never relative to the working directory.
-- **Advice boundary:** `cs-profit`, `cs-people`, `cs-path` and `cs-protect` end their output with the exact not-advice note from `references/evidence-and-advice.md`. Unknown numbers stay `unknown`; customer words are real or placeholders.
+- **Checklist:** every check names existing data IDs and a cadence (W/M/Q); every data item is used by a check; the template in `skills/cs-review/references/` lists exactly the catalog's IDs. Tests enforce this — regenerate the template when the catalog changes.
+- **Advice boundary:** `cs-profit`, `cs-people`, `cs-path`, `cs-protect` and `cs-review` end their output with the exact not-advice note from `references/evidence-and-advice.md`. Unknown numbers stay `unknown`; customer words are real or placeholders.
 
 ## Adding a Skill
 

@@ -13,10 +13,10 @@ PRE = "## Evidence & Authority Preflight"
 NOT_ADVICE = ("> **Not financial, legal or tax advice.** This is an educational draft based on the information "
               "supplied. Check numbers, contracts, employment and tax decisions with a qualified accountant, "
               "attorney or adviser before you act.")
-ADVICE_SKILLS = ["cs-profit", "cs-people", "cs-path", "cs-protect"]
+ADVICE_SKILLS = ["cs-profit", "cs-people", "cs-path", "cs-protect", "cs-review"]
 P_SKILLS = ["cs-pricing", "cs-persona", "cs-problem", "cs-product", "cs-profit", "cs-pitch", "cs-people",
             "cs-promote", "cs-process", "cs-predicament", "cs-path", "cs-protect"]
-SCORED_BY_ORCHESTRATOR = ["cs-owner-score"]
+SCORED_BY_ORCHESTRATOR = ["cs-owner-score", "cs-review"]
 
 
 def read(rel):
@@ -109,6 +109,43 @@ class TestSkills(unittest.TestCase):
                 if "<name>" in ref:
                     continue
                 self.assertTrue((REPO / ref).exists(), f"{p.name} references missing {ref}")
+
+
+class TestChecklist(unittest.TestCase):
+    PREFIX = {"Pricing": "PRC", "Persona": "PER", "Problem": "PRB", "Product": "PRD", "Profit": "PFT",
+              "Pitch": "PIT", "People": "PPL", "Promote": "PRM", "Process": "PRO", "Predicament": "PRE",
+              "Path": "PTH", "Protect": "PRT"}
+
+    def setUp(self):
+        self.text = read("references/checklist.md")
+        self.data = dict(re.findall(r"^\| (D\d\d) \| .+? \| .+? \| ([WMQ]) \|$", self.text, re.M))
+        self.checks = re.findall(r"^\| ([A-Z]{3}-\d) \| .+? \| .+? \| ((?:D\d\d(?:, )?)+) \| ([WMQ]) \|$", self.text, re.M)
+
+    def test_catalog_ids_unique_and_sequential(self):
+        ids = re.findall(r"^\| (D\d\d) \|", self.text, re.M)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(ids, [f"D{i:02d}" for i in range(1, len(ids) + 1)])
+
+    def test_every_p_has_a_section_with_checks(self):
+        for p, prefix in self.PREFIX.items():
+            with self.subTest(p=p):
+                self.assertIn(f"### {p}\n", self.text)
+                self.assertGreaterEqual(sum(1 for c in self.checks if c[0].startswith(prefix + "-")), 2)
+
+    def test_check_rows_parse_and_reference_known_data(self):
+        rows = re.findall(r"^\| ([A-Z]{3}-\d) \|", self.text, re.M)
+        self.assertEqual(len(rows), len(self.checks), "a check row did not parse (data IDs or cadence malformed)")
+        self.assertEqual(len(rows), len(set(rows)))
+        used = set()
+        for cid, data, _ in self.checks:
+            for d in re.findall(r"D\d\d", data):
+                self.assertIn(d, self.data, f"{cid} uses unknown {d}")
+                used.add(d)
+        self.assertEqual(used, set(self.data), "every data item must be used by at least one check")
+
+    def test_template_matches_catalog(self):
+        tmpl = read("skills/cs-review/references/data-sheet-template.md")
+        self.assertEqual(re.findall(r"^\| (D\d\d) \|", tmpl, re.M), sorted(self.data))
 
 
 class TestReadme(unittest.TestCase):

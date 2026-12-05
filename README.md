@@ -38,6 +38,7 @@ The orchestrator interviews you one question at a time and runs only what you ne
 | Skill | Phase | What it does | Output |
 |---|---|---|---|
 | `codie-orchestrator` | Entry | One-chat guide: route, score, run the two weakest P's, write the 90-day plan | `OWNER_PLAN.md` |
+| `cs-review` | Loop | Checklist review of one P, several or all: pass / fail / watch / unknown per check, missing-data report and requests, ledger that remembers open issues between cycles | `REVIEW.md` |
 | `cs-owner-score` | Diagnose | Scores the twelve P's (proxy rubric from the book's self-checks), band, archetype, two weakest P's, rescore | `OWNER_SCORE.md` |
 | `cs-persona` | Orient | Red flags, 10x customer (four fits), wallet share, premium drivers, release scripts | `PERSONA.md` |
 | `cs-problem` | Orient | Five dead ends, 30-day test, oxygen vs dessert, receipts, cost of delay, oxygen statement | `PROBLEM.md` |
@@ -58,13 +59,28 @@ Every method skill starts with the same **Evidence & Authority Preflight**: unkn
 
 | Agent | Role | Skills loaded | Writes |
 |---|---|---|---|
-| `codie-orchestrator` | Entry point; interviews, scores, routes | cs-owner-score (itself), others via subagents | `OWNER_SCORE.md`, `OWNER_PLAN.md` |
+| `codie-orchestrator` | Entry point; interviews, scores, reviews, routes | cs-owner-score and cs-review (itself), others via subagents | `OWNER_SCORE.md`, `REVIEW.md`, `OWNER_PLAN.md`, `ledger/` |
 | `sub-orient` | Orient | cs-persona, cs-problem, cs-product, cs-pricing | `PERSONA.md`, `PROBLEM.md`, `PRODUCT.md`, `PRICING.md` |
 | `sub-money` | Work: cash and sales | cs-profit, cs-pitch | `PROFIT.md`, `PITCH.md` |
 | `sub-machine` | Work: team, demand, systems | cs-people, cs-promote, cs-process | `PEOPLE.md`, `PROMOTE.md`, `PROCESS.md` |
 | `sub-net` | Net | cs-predicament, cs-path, cs-protect | `PREDICAMENT.md`, `PATH.md`, `PROTECT.md` |
 
 Subagents are internal: only the orchestrator calls them, they run only the skills named in their brief, and they never interview you.
+
+## Recurring review (checklist + data + memory)
+
+`cs-review` turns the twelve P's into a checklist that runs on numbers. `references/checklist.md` defines 42 data items (who usually has each, and how often it should be refreshed: weekly, monthly or quarterly) and 41 checks, each with a pass rule, the data it needs and a cadence.
+
+Each run:
+
+1. **Scope** — one P ("review profit"), several ("pricing and pitch"), `all`, or `due` (only checks whose cadence has come round; the default for scheduled runs).
+2. **Data** — reads `input/DATA.md` (created from a template on the first run; fill what you have, write `not tracked` to stop being asked), other files in `input/`, and recent outputs.
+3. **Checks** — each one is **pass**, **fail**, **watch** (near the threshold or getting worse), **baseline** (first reading of a trend, judged next time) or **unknown** (data missing, stale or partial). Missing data never becomes a pass or a fail.
+4. **Missing data** — `output/DATA_REQUEST.md` lists what's missing or stale, which checks it blocks, who usually has it, and draft requests per person. Items missing two runs in a row are escalated.
+5. **Memory** — `output/ledger/` keeps the last result of every check, a watchlist (open fails, missing-data counters, commitments and handoffs with due dates, your threshold overrides, next review dates), a metrics history for trends, and a review log. The next run starts from it, so it asks again for what's still missing and checks what was promised.
+6. **Next step** — at most two P's to work on, with the skill to run.
+
+To run it on a cycle, ask for "the weekly review" each Monday, or schedule a headless run, e.g. `claude -p "run cs-review with scope due"` from the project folder in your task scheduler.
 
 ## Install
 
@@ -86,16 +102,17 @@ Restart Claude Code after installing.
 - Checkup: "My business can't run without me — where do I start?" → `codie-orchestrator` scores you and works your two weakest P's.
 - Focused: "My prices are too low" → `cs-pricing` runs alone. "Help me hire a GM" → `cs-people`.
 - Every 90 days: "Rescore me" → compares with your last `OWNER_SCORE.md`.
+- Every week: "Run the weekly review" → `cs-review` checks what's due, lists missing data and updates the ledger.
 - Put P&Ls, customer emails, call notes and team lists in `input/`; drafts go to `output/` (both ignored by git).
 
 ## Layout
 
 ```
-skills/<name>/SKILL.md     one P per skill (+ cs-owner-score/references/rubric.md)
+skills/<name>/SKILL.md     one P per skill, cs-owner-score (+ rubric), cs-review (+ data-sheet template)
 agents/                    orchestrator + 4 phase subagents
-references/                key-points.md (the method in our words), evidence-and-advice.md, orchestration.md
+references/                key-points.md (the method in our words), checklist.md (data catalog + checks), evidence-and-advice.md, orchestration.md
 evals/fictional-owner/     a fictional business scenario with grading criteria
-tests/                     structure test (frontmatter, README listing, preflight, ownership, manifests)
+tests/                     structure test (frontmatter, README listing, preflight, ownership, checklist integrity, manifests)
 input/  output/            your files / generated drafts
 ```
 

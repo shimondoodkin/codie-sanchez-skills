@@ -11,6 +11,7 @@ Label every number and claim whose origin is not obvious:
 | `supplied` | The owner gave it (typed it, or it is in a file in `input/`). |
 | `customer-words` | Copied from a real customer email, call note, review or message the owner supplied. |
 | `book benchmark` | A rule of thumb from *Own or Be Owned* (e.g., 4:1:1, 70% cash-flow ratio, 18/25 hiring score). A target to compare against, not a fact about this business or its market. |
+| `library default` | A threshold this library chose where the book gives no number (e.g., receivables over 60 days ≤ 5% of monthly revenue). The owner may override it. |
 | `inferred` | Calculated or reasoned from labeled inputs; show the calculation. |
 | `illustrative` | A made-up number used only to show how a calculation works; never used as a decision. |
 | `synthetic` | An invented example (a sample script, a sample customer). |

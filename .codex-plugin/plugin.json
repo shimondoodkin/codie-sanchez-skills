@@ -1,7 +1,7 @@
 {
   "name": "codie-sanchez-skills",
   "version": "0.2.0",
-  "description": "Unofficial skill library based on the twelve P's of Codie Sanchez's book Own or Be Owned: build a business that runs without its owner. 14 skills (an Owner Score diagnostic, 12 P skills and a one-chat orchestrator) and 5 agents covering pricing, persona, problem, product, profit, pitch, people, promote, process, predicament, path and protect.",
+  "description": "Unofficial skill library based on the twelve P's of Codie Sanchez's book Own or Be Owned: build a business that runs without its owner. 15 skills (a recurring checklist review with data requests and memory, an Owner Score diagnostic, 12 P skills and a one-chat orchestrator) and 5 agents covering pricing, persona, problem, product, profit, pitch, people, promote, process, predicament, path and protect.",
   "author": {
     "name": "Shimon Doodkin"
   },
