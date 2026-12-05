@@ -84,7 +84,14 @@ To run it on a cycle, ask for "the weekly review" each Monday, or schedule a hea
 
 ## Install
 
-**As a plugin (Claude Code):** add this folder (or its Git URL, once published) as a plugin marketplace and install `codie-sanchez-skills`. Manifests: `.claude-plugin/` (Claude Code), `.codex-plugin/` (Codex).
+**As a plugin (Claude Code):** add the marketplace and install the plugin:
+
+```
+/plugin marketplace add shimondoodkin/codie-sanchez-skills
+/plugin install codie-sanchez-skills@codie-sanchez-skills
+```
+
+ Manifests: `.claude-plugin/` (Claude Code), `.codex-plugin/` (Codex).
 
 **By copying:** copy the content folders into a `.claude/` directory; `references/` must sit beside `skills/`.
 
