@@ -1,7 +1,7 @@
 {
   "name": "codie-sanchez-skills",
-  "version": "0.1.0",
-  "description": "Unofficial skill library for buying 'boring' cash-flowing small businesses, inspired by Codie Sanchez's publicly available teaching. 13 skills (12 methods plus a one-chat orchestrator) and 6 agents: deal box, business screen, deal sourcing, owner outreach, valuation, contrarian check, deal structure, negotiation, LOI, due diligence, first 100 days and operator hiring.",
+  "version": "0.2.0",
+  "description": "Unofficial skill library based on the twelve P's of Codie Sanchez's book Own or Be Owned: build a business that runs without its owner. 14 skills (an Owner Score diagnostic, 12 P skills and a one-chat orchestrator) and 5 agents covering pricing, persona, problem, product, profit, pitch, people, promote, process, predicament, path and protect.",
   "author": {
     "name": "Shimon Doodkin"
   },

@@ -1,74 +1,94 @@
-# Orchestration: Stages, Pipeline and Hand-offs
+# Orchestration: Owner Score, Routes, Pipeline and Hand-offs
 
-Read by `codie-orchestrator` (agent and entry skill). Subagents read it only for the hand-off rules.
+Read by `codie-orchestrator` (agent and entry skill). Subagents read only the brief and return rules.
 
-## The pipeline (dependency order)
+## The twelve P's and their order
+
+| Phase | Book order | Skill | Output |
+|---|---|---|---|
+| Diagnose | intro | cs-owner-score | OWNER_SCORE.md |
+| Orient | 1 Pricing | cs-pricing | PRICING.md |
+| Orient | 2 Persona | cs-persona | PERSONA.md |
+| Orient | 3 Problem | cs-problem | PROBLEM.md |
+| Orient | 4 Product | cs-product | PRODUCT.md |
+| Work | 5 Profit | cs-profit | PROFIT.md |
+| Work | 6 Pitch | cs-pitch | PITCH.md |
+| Work | 7 People | cs-people | PEOPLE.md |
+| Work | 8 Promote | cs-promote | PROMOTE.md |
+| Work | 9 Process | cs-process | PROCESS.md |
+| Net | 10 Predicament | cs-predicament | PREDICAMENT.md |
+| Net | 11 Path | cs-path | PATH.md |
+| Net | 12 Protect | cs-protect | PROTECT.md |
+
+### Dependency order (what must exist before a step can be done well)
 
 ```
-DEAL_BOX → BUSINESS_SCREEN → DEAL_SOURCING → OWNER_OUTREACH        (Stage 1: search)
-        → VALUATION → CONTRARIAN_CHECK                              (Stage 2: evaluate)
-        → DEAL_STRUCTURE → NEGOTIATION → LOI                        (Stage 3: deal)
-        → DUE_DILIGENCE  (→ back to VALUATION / DEAL_STRUCTURE if findings change the numbers)  (Stage 4: diligence)
-        → FIRST_100_DAYS ∥ OPERATOR_HIRING                          (Stage 5: operate)
+OWNER_SCORE
+  → PERSONA → PROBLEM → PRODUCT → PRICING                 (Orient; sub-orient)
+  → PROFIT → PITCH                                        (money;   sub-money)
+  → PEOPLE → PROMOTE → PROCESS                            (machine; sub-machine)
+  → PREDICAMENT → PATH → PROTECT                          (Net;     sub-net)
 ```
 
-Each arrow is a hand-off of a written file in `<workspace_root>/output/`. `FIRST_100_DAYS` and `OPERATOR_HIRING` do not depend on each other and may run in parallel. `CONTRARIAN_CHECK` may also run at any point the buyer is excited about a deal.
+The book presents Pricing first, but its pricing method needs the buyer (Persona), the cost of the pain (Problem) and the offer (Product), so the pipeline runs Pricing last within Orient. A standalone pricing request still runs cs-pricing alone. Inside Work, Promote reuses Pitch's proof; Process needs People (a named owner for each workflow). Predicament maps gaps back to Profit, Pitch, People, Promote and Process.
 
 ## Subagents
 
 | Subagent | Skills it loads | Writes |
 |---|---|---|
-| `sub-search` | cs-deal-box, cs-business-screen, cs-deal-sourcing, cs-owner-outreach | DEAL_BOX.md, BUSINESS_SCREEN.md, DEAL_SOURCING.md, OWNER_OUTREACH.md |
-| `sub-evaluate` | cs-valuation, cs-contrarian-check | VALUATION.md, CONTRARIAN_CHECK.md |
-| `sub-deal` | cs-deal-structure, cs-negotiation, cs-loi | DEAL_STRUCTURE.md, NEGOTIATION.md, LOI.md |
-| `sub-diligence` | cs-due-diligence | DUE_DILIGENCE.md |
-| `sub-operate` | cs-first-100-days, cs-operator-hiring | FIRST_100_DAYS.md, OPERATOR_HIRING.md |
+| `sub-orient` | cs-persona, cs-problem, cs-product, cs-pricing | PERSONA.md, PROBLEM.md, PRODUCT.md, PRICING.md |
+| `sub-money` | cs-profit, cs-pitch | PROFIT.md, PITCH.md |
+| `sub-machine` | cs-people, cs-promote, cs-process | PEOPLE.md, PROMOTE.md, PROCESS.md |
+| `sub-net` | cs-predicament, cs-path, cs-protect | PREDICAMENT.md, PATH.md, PROTECT.md |
 
-## Stage detection
+`cs-owner-score` is run by the orchestrator itself in the conversation, because it is an interview.
 
-Ask one question at a time until the stage is clear. Typical signals:
+## Routes ("small question = small workflow")
 
-| Stage | The buyer says… | Run |
+| Route | The owner says… | Run |
 |---|---|---|
-| **A. Searching** | "I want to buy a business", "what should I buy", "how do I find deals" | sub-search (all four) → stop. Offer sub-evaluate once a target appears. |
-| **B. Have a target** | a listing, a CIM, a P&L, "the owner wants $X" | sub-evaluate → sub-deal. Run sub-search's cs-deal-box first only if no deal box exists. |
-| **C. Under LOI** | "we signed an LOI", "we're in diligence", "lender asked for…" | sub-diligence → if red flags change the numbers, re-run cs-valuation and cs-deal-structure and update NEGOTIATION.md. |
-| **D. Post-close** | "I just bought…", "closing next month", "how do I take over" | sub-operate (both skills). |
-| **E. One precise task** | "value this", "write a letter to an owner", "red-flag this P&L" | Load only that one skill. No subagents, no DEAL_SUMMARY.md unless asked. |
+| **Focused** | names one P: "my prices are too low", "we need a sales system", "help me hire a GM", "should I sell?" | Load only that skill. No subagents, no OWNER_PLAN.md unless asked. |
+| **Checkup** (default when unsure) | "I'm stuck", "I'm working all the time", "where do I start?" | cs-owner-score in chat → pick the two weakest P's → run them (Orient rule below) → OWNER_PLAN.md. |
+| **Rescore** | "it's been 90 days", "rescore me", an existing `output/OWNER_SCORE.md` | cs-owner-score again, compare with the previous score, pick the next two → OWNER_PLAN.md. |
+| **Full build** | explicitly asks for all twelve | All four subagents in dependency order → OWNER_PLAN.md. Warn that the book advises two at a time. |
 
-Small question = small workflow. Never run a stage the buyer does not need.
+**Orient rule.** If either of the two weakest P's is an Orient P, run the Orient skills in dependency order up to and including it (earlier Orient outputs it needs), then the other weak P. If both are in Work or Net, run just those two (plus any skill whose output they read, only if it is missing).
 
 ## Brief for a subagent
 
-Pass a structured brief; subagents have no memory of the conversation.
+Subagents have no memory of the conversation. Pass:
 
 ```
 plugin_root: <absolute path>
 workspace_root: <absolute path>
-stage: A|B|C|D
-skills_to_load: [<plugin_root>/skills/<name>/SKILL.md, ...]
-facts: (each with its label: supplied / seller-stated / verified / unknown)
-  buyer: capital available, experience, time, location, risk limits
-  target: name or alias, industry, location, age, revenue, SDE, add-backs, asking price, staff, lease, reason for sale
-decisions_so_far: (buyer-approved items only)
+route: focused | checkup | rescore | full
+skills_to_run: [<plugin_root>/skills/<name>/SKILL.md, ...]   # only the ones needed
+facts: (each labeled supplied / customer-words / unknown)
+  business: what it sells, revenue band, team size, owner's role and hours
+  numbers: prices, costs, margins, cash, collections, close rate, channels ...
+  owner_score: path to output/OWNER_SCORE.md if it exists
+decisions_so_far: owner-approved items only
 inputs: [paths in output/ or input/ the subagent may read]
 write_set: [output/<FILE>.md, ...]
 ```
 
 ## What a subagent returns
 
-Files written (paths), the three most important findings, proposals for the buyer to decide, every unknown that blocks a decision, and red flags.
+Files written (paths), the three most important findings, proposals for the owner to decide, the signed-commitment items the owner must fill in, team handoffs, and every unknown that blocks a decision.
 
-## DEAL_SUMMARY.md (written by the orchestrator only)
+## OWNER_PLAN.md (written by the orchestrator only)
 
-After the needed stages finish, write `<workspace_root>/output/DEAL_SUMMARY.md` with these level-two sections:
+Level-two sections, in order:
 
-1. `## Where You Are` — stage and one-paragraph status of the deal.
-2. `## Key Numbers` — table of each number with its label (`supplied`, `seller-stated`, `verified`, `inferred`, `unknown`).
-3. `## Decisions` — what the buyer approved, and what is still only proposed.
-4. `## Red Flags & Open Questions` — with who can answer each.
-5. `## Next 3 Actions` — exactly three, numbered 1–3, in priority order.
-6. `## Do Today` — the single best thing to do today.
-7. `## Files` — the outputs written this run.
+1. `## Owner Score` — total, band, archetype, per-P table (from OWNER_SCORE.md; "not scored" for a focused run).
+2. `## The Two P's This Quarter` — which two and why.
+3. `## 90-Day Plan` — week-by-week or month-by-month actions drawn from those skills' outputs.
+4. `## Commitments to Sign` — the owner's take-action items with blanks for dates, marked `proposed` until the owner approves.
+5. `## Team Handoffs` — role, directive, deliverable, deadline (owner approves).
+6. `## Open Questions` — with who can answer each.
+7. `## Next 3 Actions` — exactly three, numbered 1–3.
+8. `## Do Today` — the single best thing to do today.
+9. `## Rescore Date` — 90 days out.
+10. `## Files` — outputs written this run.
 
-End with the not-advice note from `<plugin_root>/references/evidence-and-advice.md`.
+End with the not-advice note when the plan touches pay, cash, employment, contracts or a sale.

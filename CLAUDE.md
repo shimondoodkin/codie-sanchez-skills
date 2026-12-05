@@ -28,43 +28,45 @@ Restart Claude Code after installing so the new skills and agents load. As a plu
 
 ## What This Is
 
-An unofficial skill library for buying "boring", cash-flowing small businesses, inspired by Codie Sanchez's publicly available teaching. Content only, no build. It is not affiliated with or endorsed by her or her companies; skills never speak as her and never use her branding.
+An unofficial skill library based on the twelve P's of Codie Sanchez's book *Own or Be Owned* (2026): build a business that runs without its owner. Content only, no build. It is not affiliated with or endorsed by the author; skills never speak as her, never reproduce book text and never point to her paid programmes.
 
 ## Architecture
 
-- **Skills** (`skills/<name>/SKILL.md`): standalone, user-invocable, frontmatter `name` + `description`. Each method skill writes one UPPERCASE file in `output/` and starts with the shared **Evidence & Authority Preflight** block (identical text in every method skill; `codie-orchestrator` does not carry it).
-- **Agents** (`agents/<name>.md`): `codie-orchestrator` (entry point) and five internal stage subagents. Frontmatter: `name`, `description`, `tools`, `model`.
-- **References** (`references/`): `key-points.md` (the method in our own words, with source URLs), `evidence-and-advice.md` (labels, unknowns, not-advice note), `orchestration.md` (stages A–E, pipeline, brief format, DEAL_SUMMARY sections).
+- **Skills** (`skills/<name>/SKILL.md`): standalone, user-invocable, frontmatter `name` + `description`. `cs-owner-score` plus one skill per P (`cs-pricing`, `cs-persona`, `cs-problem`, `cs-product`, `cs-profit`, `cs-pitch`, `cs-people`, `cs-promote`, `cs-process`, `cs-predicament`, `cs-path`, `cs-protect`). Each method skill writes one UPPERCASE file in `output/`, starts with the shared **Evidence & Authority Preflight** block (identical text; `codie-orchestrator` does not carry it) and ends with a signed commitment and a team handoff.
+- **Agents** (`agents/<name>.md`): `codie-orchestrator` (entry point; runs `cs-owner-score` itself) and four internal phase subagents. Frontmatter: `name`, `description`, `tools`, `model`.
+- **References** (`references/`): `key-points.md` (the book's method in our own words), `evidence-and-advice.md` (labels, unknowns, not-advice note), `orchestration.md` (P table, dependency order, routes, brief format, OWNER_PLAN sections).
 
 ### Pipeline
 
 ```
-sub-search → sub-evaluate → sub-deal → sub-diligence → sub-operate
+cs-owner-score → sub-orient (Persona → Problem → Product → Pricing)
+              → sub-money (Profit → Pitch) → sub-machine (People → Promote → Process)
+              → sub-net (Predicament → Path → Protect)
 ```
 
-Diligence findings that change the numbers loop back to valuation, structure and negotiation. `sub-operate`'s two skills are independent.
+The book's loop is score → fix the two weakest P's for 90 days → rescore; the orchestrator runs only what those two P's need.
 
 ### Output
 
-Everything generated goes to `output/` (ships with `.gitkeep` only). The orchestrator writes `output/DEAL_SUMMARY.md` for stages A–D.
+Everything generated goes to `output/` (ships with `.gitkeep` only). The orchestrator writes `output/OWNER_SCORE.md` and `output/OWNER_PLAN.md`.
 
 ## Rules for editing
 
-- **Copyright:** paraphrase methods in your own words. Never paste text from *Main Street Millionaire* or other copyrighted material. Mark standard industry practice as **[general practice]** in `references/key-points.md`.
+- **Copyright:** paraphrase the book's methods in your own words. Framework names are fine as labels; never paste passages, worksheets or scripts from the book.
 - **Paths:** skills and agents reference packaged files as `<plugin_root>/...`, never relative to the working directory.
-- **Advice boundary:** valuation, financing, LOI, negotiation, diligence and contrarian-check skills end their output with the exact not-advice note from `references/evidence-and-advice.md`. Unknown numbers stay `unknown`.
+- **Advice boundary:** `cs-profit`, `cs-people`, `cs-path` and `cs-protect` end their output with the exact not-advice note from `references/evidence-and-advice.md`. Unknown numbers stay `unknown`; customer words are real or placeholders.
 
 ## Adding a Skill
 
-1. Create `skills/<name>/SKILL.md` with frontmatter `name` (same as folder) and a `description` that contains "Use when" and names its UPPERCASE output file.
-2. Paste the shared preflight block directly under the `# ` title (copy it from any `cs-*` skill unchanged).
-3. Add it to the skills table in `README.md`, to a subagent's skill list and write set, and to `references/orchestration.md`.
+1. Create `skills/<name>/SKILL.md` with frontmatter `name` (same as folder) and a `description` that contains "Use when" and ends "outputs NAME.md."
+2. Paste the shared preflight block directly under the `# ` title (copy it unchanged from any `cs-*` skill).
+3. Add it to the README skills table, to one subagent's skill list and write set, and to `references/orchestration.md`.
 
 ## Adding a Subagent
 
 1. Create `agents/sub-<name>.md` with `name`, `description` (starting "Internal subagent. Called by codie-orchestrator only."), `tools`, `model`.
 2. List the skill paths it loads and its write set; wire it into `references/orchestration.md` and the orchestrator.
-3. Add it to the agents table in `README.md`.
+3. Add it to the README agents table.
 
 ## Tests
 
@@ -72,4 +74,4 @@ Everything generated goes to `output/` (ships with `.gitkeep` only). The orchest
 python -m unittest discover -s tests -v
 ```
 
-Checks every skill's frontmatter, README listing, the shared preflight, output-file names, the not-advice note, agent frontmatter and skill references, and manifest JSON.
+Checks every skill's frontmatter, README listing, the shared preflight, output-file names, the not-advice note, agent frontmatter, one-owner-per-skill, packaged paths and manifest JSON.

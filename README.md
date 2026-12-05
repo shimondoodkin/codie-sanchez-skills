@@ -1,65 +1,76 @@
 # codie-sanchez-skills
 
-An unofficial Claude Code / Codex skill library for **buying "boring", cash-flowing small businesses**: deciding what to buy, finding owners, valuing the business, structuring and negotiating the deal, diligence and the first 100 days.
+An unofficial Claude Code / Codex skill library for **building a business that runs without its owner**, based on the twelve P's in Codie Sanchez's book *Own or Be Owned: Build a Business So Good It Doesn't Need You* (2026).
 
-It is inspired by the publicly available teaching of Codie Sanchez (interviews, podcasts, articles, and public summaries of her book *Main Street Millionaire*). The methods are paraphrased in our own words; no book text is reproduced.
+Each chapter's method is a skill: you score the business on the twelve P's, pick the two weakest, fix them for 90 days with concrete worksheets and team handoffs, then rescore.
 
-> **Unofficial.** This project is not written, reviewed, endorsed or sponsored by Codie Sanchez, Contrarian Thinking or any related company, and it does not use their branding. The skills never speak as her.
+> **Unofficial.** This project is not written, reviewed, endorsed or sponsored by Codie Sanchez or her companies, and it uses none of their branding. The methods are paraphrased in our own words; no book text is reproduced. Buy and read the book for the author's own words, stories and full worksheets.
 >
-> **Not financial or legal advice.** The skills produce educational drafts. Verify every number, structure and term with a CPA, an attorney and a lender before you rely on it or sign anything.
+> **Not financial, legal or tax advice.** The skills produce educational drafts. Check pay, cash, contracts, employment and tax decisions with a qualified accountant, attorney or adviser.
 
-## Why a pipeline
+## How it works
 
-"Help me buy a business" is too big for one prompt. Buying a small business has a dependency order: you can't value a business you haven't screened, structure a deal you haven't valued, or negotiate a structure that doesn't exist. Each step is a skill that writes a file the next step reads:
+The book groups twelve P's into three phases:
+
+| Phase | P's | Question it answers |
+|---|---|---|
+| **Orient** | Pricing, Persona, Problem, Product | Is the business pointed at the money? |
+| **Work** | Profit, Pitch, People, Promote, Process | Does the machine run without you? |
+| **Net** | Predicament, Path, Protect | Do you keep what you built — and your life? |
+
+Its operating loop: **score → fix the two weakest P's for 90 days → rescore.** If a weak P is in Orient, fix the foundation first.
+
+The pipeline runs in dependency order, each step writing a file the next one reads:
 
 ```
-DEAL_BOX → BUSINESS_SCREEN → DEAL_SOURCING → OWNER_OUTREACH      (search)
-        → VALUATION → CONTRARIAN_CHECK                            (evaluate)
-        → DEAL_STRUCTURE → NEGOTIATION → LOI                      (deal)
-        → DUE_DILIGENCE (→ loops back to valuation if numbers change)  (diligence)
-        → FIRST_100_DAYS ∥ OPERATOR_HIRING                        (operate)
+OWNER_SCORE
+  → PERSONA → PROBLEM → PRODUCT → PRICING        (Orient)
+  → PROFIT → PITCH → PEOPLE → PROMOTE → PROCESS  (Work)
+  → PREDICAMENT → PATH → PROTECT                 (Net)
 ```
 
-The orchestrator interviews you one question at a time, works out where you are (searching, have a target, under LOI, post-close, or one quick task) and runs only the stages you need.
+(The book puts Pricing first; the pipeline runs it after Persona, Problem and Product because its method needs the buyer, the cost of the pain and the offer.)
+
+The orchestrator interviews you one question at a time and runs only what you need: one skill for a focused question, or a checkup that scores you and works your two weakest P's.
 
 ## Skills
 
-| Skill | Stage | What it does | Output |
+| Skill | Phase | What it does | Output |
 |---|---|---|---|
-| `codie-orchestrator` | Entry | One-chat guide: interviews, detects the stage, runs the needed stages, writes the summary | `DEAL_SUMMARY.md` |
-| `cs-deal-box` | Search | Your written buying criteria: capital, role, size, geography, deal-breakers, five-minute checklist | `DEAL_BOX.md` |
-| `cs-business-screen` | Search | Scores industries or a listing on durability, recurring revenue, margins, owner dependence; avoid-list hits | `BUSINESS_SCREEN.md` |
-| `cs-deal-sourcing` | Search | Channel plan (public declaration, your own P&L, referrals, public records, brokers) and pipeline tracker | `DEAL_SOURCING.md` |
-| `cs-owner-outreach` | Search | Letters, emails, call scripts and follow-up in your voice; seller-motivation map; first-call questions | `OWNER_OUTREACH.md` |
-| `cs-valuation` | Evaluate | SDE recast, add-back review, multiple logic, value range, debt-service check | `VALUATION.md` |
-| `cs-contrarian-check` | Evaluate | Consensus vs contrarian view, must-be-true list, pre-mortem, buying-a-job test, risk of ruin | `CONTRARIAN_CHECK.md` |
-| `cs-deal-structure` | Deal | SBA-backed loan, seller note, earn-out and equity options compared on cash, coverage and risk | `DEAL_STRUCTURE.md` |
-| `cs-negotiation` | Deal | Seller priorities, walk-away, tradeables, concession plan, talk tracks, post-diligence re-trade | `NEGOTIATION.md` |
-| `cs-loi` | Deal | Letter-of-intent term outline for attorney review; binding vs non-binding terms | `LOI.md` |
-| `cs-due-diligence` | Diligence | Request list, three-way revenue reconciliation, legal/ops/people checks, red-flag log | `DUE_DILIGENCE.md` |
-| `cs-first-100-days` | Operate | Day-0 checklist, learn → stabilize → improve plan, staged seller handover, weekly numbers | `FIRST_100_DAYS.md` |
-| `cs-operator-hiring` | Operate | Affordability check, role scorecard, pay design, sourcing, interviews, 30/60/90 ramp | `OPERATOR_HIRING.md` |
+| `codie-orchestrator` | Entry | One-chat guide: route, score, run the two weakest P's, write the 90-day plan | `OWNER_PLAN.md` |
+| `cs-owner-score` | Diagnose | Scores the twelve P's (proxy rubric from the book's self-checks), band, archetype, two weakest P's, rescore | `OWNER_SCORE.md` |
+| `cs-persona` | Orient | Red flags, 10x customer (four fits), wallet share, premium drivers, release scripts | `PERSONA.md` |
+| `cs-problem` | Orient | Five dead ends, 30-day test, oxygen vs dessert, receipts, cost of delay, oxygen statement | `PROBLEM.md` |
+| `cs-product` | Orient | One-sentence offer, kill your zombies, time to relief, cut features, NERF, magic moments | `PRODUCT.md` |
+| `cs-pricing` | Orient | Seven pricing sins, value split, 4:1:1, compared-to-what, ten pricing calls, two-option proposal | `PRICING.md` |
+| `cs-profit` | Work | Seven cash leaks, working capital, owner pay, cash flow ratio, 13-week cash flow, two oars, dashboard | `PROFIT.md` |
+| `cs-pitch` | Work | Ceiling math, trust upstream, proof vault, pitch playbook, anti-sales playbook, APPLE, 90-day sales build | `PITCH.md` |
+| `cs-people` | Work | Ballhog check, mission/creed/values, hiring matrix (18/25, no 3s), lineholder, pipeline, keeper test | `PEOPLE.md` |
+| `cs-promote` | Work | Ad trap, owned demand %, document-don't-create, capture bridges, channel ladder, owner-vs-algorithm | `PROMOTE.md` |
+| `cs-process` | Work | Bottleneck masks, standards install (video, checklist), standards with teeth, three-speed rhythm | `PROCESS.md` |
+| `cs-predicament` | Net | Dependency audit, real ROI, delegation kill box, absence tests, bottleneck hunter loop, number two | `PREDICAMENT.md` |
+| `cs-path` | Net | Says vs does, lifestyle / scale / sell, cost of the path, sell readiness, keep / pause / kill | `PATH.md` |
+| `cs-protect` | Net | Lifer check, annual audit, calendar-first non-negotiables, wealth basics, life alignment score | `PROTECT.md` |
 
-Every method skill starts with the same **Evidence & Authority Preflight**: unknown numbers stay unknown, seller claims stay `seller-stated` until documents confirm them, the buyer makes every decision, outputs are drafts (nothing is "sent" or "signed"), and valuation/financing/legal outputs end with the not-advice note.
+Every method skill starts with the same **Evidence & Authority Preflight**: unknown numbers stay unknown; customer words are real or placeholders (never invented testimonials); book benchmarks are labeled as such; the owner makes every decision; outputs are drafts (nothing is "sent"); pay, cash, employment, contract and sale outputs end with the not-advice note. Each skill ends with the book's pattern of a **signed commitment** and a **team handoff** (role, deliverable, owner approves, deadline).
 
 ## Agents
 
 | Agent | Role | Skills loaded | Writes |
 |---|---|---|---|
-| `codie-orchestrator` | Entry point; interviews and routes | (all, on demand) | `DEAL_SUMMARY.md` |
-| `sub-search` | Search stage | cs-deal-box, cs-business-screen, cs-deal-sourcing, cs-owner-outreach | `DEAL_BOX.md`, `BUSINESS_SCREEN.md`, `DEAL_SOURCING.md`, `OWNER_OUTREACH.md` |
-| `sub-evaluate` | Evaluate stage | cs-valuation, cs-contrarian-check | `VALUATION.md`, `CONTRARIAN_CHECK.md` |
-| `sub-deal` | Deal stage | cs-deal-structure, cs-negotiation, cs-loi | `DEAL_STRUCTURE.md`, `NEGOTIATION.md`, `LOI.md` |
-| `sub-diligence` | Diligence stage | cs-due-diligence | `DUE_DILIGENCE.md` |
-| `sub-operate` | Operate stage | cs-first-100-days, cs-operator-hiring | `FIRST_100_DAYS.md`, `OPERATOR_HIRING.md` |
+| `codie-orchestrator` | Entry point; interviews, scores, routes | cs-owner-score (itself), others via subagents | `OWNER_SCORE.md`, `OWNER_PLAN.md` |
+| `sub-orient` | Orient | cs-persona, cs-problem, cs-product, cs-pricing | `PERSONA.md`, `PROBLEM.md`, `PRODUCT.md`, `PRICING.md` |
+| `sub-money` | Work: cash and sales | cs-profit, cs-pitch | `PROFIT.md`, `PITCH.md` |
+| `sub-machine` | Work: team, demand, systems | cs-people, cs-promote, cs-process | `PEOPLE.md`, `PROMOTE.md`, `PROCESS.md` |
+| `sub-net` | Net | cs-predicament, cs-path, cs-protect | `PREDICAMENT.md`, `PATH.md`, `PROTECT.md` |
 
-Subagents are internal: only the orchestrator calls them, and they never interview you.
+Subagents are internal: only the orchestrator calls them, they run only the skills named in their brief, and they never interview you.
 
 ## Install
 
-**As a plugin (Claude Code):** add this folder (or its Git URL, once published) as a plugin marketplace and install `codie-sanchez-skills`. The manifests are in `.claude-plugin/`. Codex uses `.codex-plugin/plugin.json`.
+**As a plugin (Claude Code):** add this folder (or its Git URL, once published) as a plugin marketplace and install `codie-sanchez-skills`. Manifests: `.claude-plugin/` (Claude Code), `.codex-plugin/` (Codex).
 
-**By copying:** copy the content folders into a `.claude/` directory. The shared `references/` folder must sit beside `skills/`.
+**By copying:** copy the content folders into a `.claude/` directory; `references/` must sit beside `skills/`.
 
 ```bash
 # this project only
@@ -72,18 +83,19 @@ Restart Claude Code after installing.
 
 ## Use
 
-- Full guide: "I want to buy a small business" → `codie-orchestrator`.
-- One task: "Value this pool-route business: …" → `cs-valuation` runs alone.
-- Put listings, P&Ls and notes in `input/`; drafts are written to `output/` (both ignored by git).
+- Checkup: "My business can't run without me — where do I start?" → `codie-orchestrator` scores you and works your two weakest P's.
+- Focused: "My prices are too low" → `cs-pricing` runs alone. "Help me hire a GM" → `cs-people`.
+- Every 90 days: "Rescore me" → compares with your last `OWNER_SCORE.md`.
+- Put P&Ls, customer emails, call notes and team lists in `input/`; drafts go to `output/` (both ignored by git).
 
 ## Layout
 
 ```
-skills/<name>/SKILL.md     one method per skill
-agents/                    orchestrator + 5 stage subagents
-references/                key-points.md (the method, with sources), evidence-and-advice.md, orchestration.md
-evals/fictional-deal/      a fictional deal scenario with grading criteria
-tests/                     structure test (frontmatter, README listing, preflight, manifests)
+skills/<name>/SKILL.md     one P per skill (+ cs-owner-score/references/rubric.md)
+agents/                    orchestrator + 4 phase subagents
+references/                key-points.md (the method in our words), evidence-and-advice.md, orchestration.md
+evals/fictional-owner/     a fictional business scenario with grading criteria
+tests/                     structure test (frontmatter, README listing, preflight, ownership, manifests)
 input/  output/            your files / generated drafts
 ```
 
@@ -95,10 +107,9 @@ python -m unittest discover -s tests -v
 
 ## Credits and attribution
 
-- Method structure (one framework = one skill, stage subagents, orchestrator, evidence preflight) follows the pattern of [hormozi-skills](https://github.com/alexsmedile/hormozi-skills) by Alessandro Smedile and the simpliolabs fork.
-- Ideas are paraphrased from public material by and about Codie Sanchez; see the source list in [`references/key-points.md`](references/key-points.md). Read her book *Main Street Millionaire* for her own words.
-- Points marked **[general practice]** in the key-points reference are standard small-business acquisition practice, not attributed to her.
+- Method source: Codie Sanchez, *Own or Be Owned: Build a Business So Good It Doesn't Need You* (2026). Framework names (the twelve P's, Owner Score bands, archetypes, 4:1:1, NERF, APPLE, the hiring matrix and others) are the book's; all explanations are paraphrased. The book's official Owner Score quiz is not reproduced; `cs-owner-score` uses a proxy rubric built from the chapters' self-checks.
+- Library pattern (one framework = one skill, phase subagents, orchestrator, evidence preflight) follows [hormozi-skills](https://github.com/alexsmedile/hormozi-skills) by Alessandro Smedile and the simpliolabs fork.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The license covers this repository's own text and code; it grants no rights in any third party's names, trademarks or works.
+MIT — see [LICENSE](LICENSE). The license covers this repository's own text and code; it grants no rights in the book or in any third party's names, trademarks or works.

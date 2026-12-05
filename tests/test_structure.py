@@ -10,11 +10,13 @@ AGENTS = sorted(p.stem for p in (REPO / "agents").glob("*.md"))
 ENTRY = "codie-orchestrator"
 METHOD_SKILLS = [s for s in SKILLS if s != ENTRY]
 PRE = "## Evidence & Authority Preflight"
-NOT_ADVICE = ("> **Not financial or legal advice.** This is an educational draft based on the information "
-              "supplied. Verify every number, structure and term with a CPA, an attorney and a lender "
-              "before you rely on it or sign anything.")
-ADVICE_SKILLS = ["cs-valuation", "cs-deal-structure", "cs-negotiation", "cs-loi",
-                 "cs-due-diligence", "cs-contrarian-check"]
+NOT_ADVICE = ("> **Not financial, legal or tax advice.** This is an educational draft based on the information "
+              "supplied. Check numbers, contracts, employment and tax decisions with a qualified accountant, "
+              "attorney or adviser before you act.")
+ADVICE_SKILLS = ["cs-profit", "cs-people", "cs-path", "cs-protect"]
+P_SKILLS = ["cs-pricing", "cs-persona", "cs-problem", "cs-product", "cs-profit", "cs-pitch", "cs-people",
+            "cs-promote", "cs-process", "cs-predicament", "cs-path", "cs-protect"]
+SCORED_BY_ORCHESTRATOR = ["cs-owner-score"]
 
 
 def read(rel):
@@ -52,8 +54,7 @@ def preflight(text):
 class TestSkills(unittest.TestCase):
     def test_inventory(self):
         self.assertIn(ENTRY, SKILLS)
-        self.assertGreaterEqual(len(METHOD_SKILLS), 10)
-        self.assertLessEqual(len(METHOD_SKILLS), 14)
+        self.assertEqual(sorted(METHOD_SKILLS), sorted(P_SKILLS + SCORED_BY_ORCHESTRATOR))
 
     def test_frontmatter_valid(self):
         for s in SKILLS:
@@ -121,7 +122,7 @@ class TestReadme(unittest.TestCase):
     def test_unofficial_and_not_advice_notices(self):
         readme = read("README.md")
         self.assertIn("Unofficial", readme)
-        self.assertIn("Not financial or legal advice", readme)
+        self.assertIn("Not financial, legal or tax advice", readme)
 
 
 class TestAgents(unittest.TestCase):
@@ -141,7 +142,7 @@ class TestAgents(unittest.TestCase):
                         "Internal subagent. Called by codie-orchestrator only."))
 
     def test_every_method_skill_owned_by_exactly_one_subagent(self):
-        owners = {s: [] for s in METHOD_SKILLS}
+        owners = {s: [] for s in P_SKILLS}
         for a in AGENTS:
             if not a.startswith("sub-"):
                 continue
@@ -149,6 +150,16 @@ class TestAgents(unittest.TestCase):
                 owners.setdefault(s, []).append(a)
         for s, who in owners.items():
             self.assertEqual(len(who), 1, f"{s} owned by {who}")
+        orchestrator = read(f"skills/{ENTRY}/SKILL.md")
+        for s in SCORED_BY_ORCHESTRATOR:
+            self.assertIn(f"<plugin_root>/skills/{s}/SKILL.md", orchestrator)
+
+    def test_every_method_skill_ends_with_commitment_and_handoff(self):
+        for s in P_SKILLS:
+            with self.subTest(skill=s):
+                text = read(f"skills/{s}/SKILL.md")
+                self.assertIn("## Commitment (owner signs)", text)
+                self.assertIn("## Team Handoff", text)
 
 
 class TestManifests(unittest.TestCase):

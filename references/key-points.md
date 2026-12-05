@@ -1,109 +1,124 @@
-# Key Points: Buying a "Boring" Small Business
+# Key Points: *Own or Be Owned*
 
-The shared "brain" for every skill in this library. These are one-line principles **written in our own words**. They summarize ideas Codie Sanchez teaches in public (interviews, podcasts, articles, and summaries of her book *Main Street Millionaire*). Nothing here is copied from the book. Where a point is standard small-business acquisition practice rather than something we could trace to her, it is marked **[general practice]**.
+The shared "brain" for every skill in this library. It distills the methods of Codie Sanchez's book *Own or Be Owned: Build a Business So Good It Doesn't Need You* (2026) **in our own words**. Framework names are the book's; the explanations, steps and wording are ours. No passages, worksheets or scripts are copied. Read the book for the author's own words, stories and full worksheets.
 
-This library is unofficial. It is not written, reviewed or endorsed by Codie Sanchez or her companies.
+The source was an automatic transcript of the audiobook, so a few figures may be mis-transcribed; those are marked *(uncertain)*. This library is unofficial and not endorsed by the author.
 
-## 1. Thesis: why buy instead of build
+## The model
 
-1. Owning equity compounds; a salary grows in a line. The goal is to own cash-flowing assets, not to have a better job.
-2. Buying an established business skips the riskiest phase of a startup: you inherit customers, staff, systems and a record of cash flow.
-3. "Boring" is a feature. A business that has survived for decades with unglamorous work usually has steady demand and less competition from glamour-seeking buyers.
-4. Treat steady cash-flow businesses like bonds in a portfolio and high-growth ventures like stocks; most wealth-builders need more "bonds" than they think.
-5. Cash flow beats potential. Judge a business by what it pays today, not by the story of what it could become.
-6. A large generation of owners is reaching retirement age, many without a successor; that creates a supply of businesses that need a buyer.
+1. **Own or be owned.** A business that cannot run without its owner is a job with extra risk. The aim is a business that is profitable after paying the owner properly and keeps improving while the owner is away.
+2. **Heroics don't scale; systems do.** The "old game" puts the owner at the centre as fixer and closer. The "new game" replaces the owner's effort with standards, people, numbers and a rhythm.
+3. **Three ways to get owned:** by your own business (the hero trap), by buyers who purchase owner-dependent businesses cheaply, and by competitors who adopt automation and AI faster than you.
+4. **The OWN system has three phases and twelve P's.**
+   - **Orient**: Pricing, Persona, Problem, Product. Point the business at the money; these come first because every later fix fails on the wrong customer, pain, offer or price.
+   - **Work** (build the machine): Profit, Pitch, People, Promote, Process.
+   - **Net** (keep what you built): Predicament, Path, Protect.
+5. **Owner Score.** Score all 12 P's (0–120). 81–120 = Owner (it runs without you), 41–80 = Operator (you are the load-bearing wall), 0–40 = Self-employed (there is no business without you).
+6. **Archetypes.** Your weakest P names your trap. In chapter order: Good Guy (pricing), One-Stop Shop (persona), Artist (problem), Founder (product), Martyr (profit), Closer (pitch), Ballhog (people), Best Kept Secret (promote), Workhorse (process), Optimist (predicament), Dreamer (path), Lifer (protect). *(The pairing follows the order the book lists them.)*
+7. **Fix two, then rescore.** Work only on the two weakest P's for 90 days, then rescore; what breaks at one revenue level differs from what breaks at the next. If either weak P is in Orient, work the Orient chapters in order first.
+8. **Every chapter ends the same way:** a short self-check, a written commitment the owner signs and dates, and a **team handoff** (a role, a directive, a one-page deliverable, owner approves, a deadline — usually five days).
 
-## 2. Choosing what to buy (the deal box)
+## Orient
 
-7. Write a **deal box** before you look at listings: your criteria for size, profit, margins, geography, industry, your role and your deal-breakers. It decides when to say yes and when to walk.
-8. Favour businesses that are old, simple to explain, needed in good and bad times, and recurring (routes, contracts, memberships, maintenance).
-9. Favour cash flow over hard assets you must keep replacing, and look for healthy margins; one summary of her approach puts the floor around 30% or more.
-10. Avoid businesses whose value walks out the door with the owner: consulting firms, personal brands and anything built on one person's relationships or reputation.
-11. Avoid businesses that depend on fads, one big customer, one supplier, or a licence only the seller holds. **[general practice]**
-12. Start where you have an edge: an industry you know, a business you already pay as a customer, or a local market you understand.
-13. Look for the **gateway business**: a first, small, simple deal that teaches you the process before you buy something larger.
+### Pricing — stop paying the fear tax
+9. Most offers are underpriced because owners copy competitors and project their own fear onto buyers; the hidden cost of that is the **fear tax**.
+10. Discounting buys volume, workload and risk while profit falls (the **discount seesaw**). Hard-to-sell prices usually mean the wrong offer, customer or pain, not too high a price.
+11. **Seven pricing sins** (three or more → raise prices): pricing within ~10% of competitors, pricing at "market rate", routine deep discounts, full capacity yet broke, the owner must step in to close most deals, most customers want custom work, revenue only grows with your hours.
+12. **Value split:** price ≈ 10–20% of the annual value the customer gets (10% when unsure you can deliver, 20% when confident).
+13. **"Compared to what":** sell the outcome against the cost of the problem (current loss → result and time frame → risk reversal → fee), not hours or effort.
+14. **4:1:1 check:** for every $4 of price, about $1 to acquire the customer, $1 to deliver and $2 profit. Profit under half the price fails; the price must pay someone else to do your job.
+15. **Ten pricing conversations:** set a floor (at least double today's price) and a ceiling (full value); talk to your best customers and their referrals; ask about their 12-month destination, the gap and the cost of the gap; don't name a price on the call; send a short, plain two-option proposal (a premium anchor and the option you want) within a day; hold the price and offer the smaller option instead of a discount.
 
-## 3. Finding deals
+### Persona — target the 10x buyer
+16. You choose whom you serve. The **wallet trap** is assuming buyers spend like you.
+17. **Wallet share** = your share of what the customer spends in your category; under ~20% suggests underpricing.
+18. **Five wrong-customer signs** (three or more → a customer problem, not a marketing problem): you make excuses for them, dread their calls, use a fraction of your skill on them, get no thanks and no referrals.
+19. **Invert first:** list last year's worst clients, find the shared patterns and make them red flags (price-first buyers, barter, slow payers, one-time buyers, unprepared prospects, boundary pushers).
+20. **10x customer, four fits:** economic (pays well, keeps paying), behavioural (easy to serve, concentrated), results (wants your core strength) and energy (pays on time, lifts the team).
+21. Premium buyers pay for **status, convenience, exclusivity, privacy and scarcity**; serve those drivers rather than discounting.
+22. **Release bad-fit clients** politely, scope-fence the rest, ask your best customers for people like them, and point all marketing at one identifier of the 10x buyer.
 
-14. Tell everyone, all the time, that you buy businesses. Public declaration is one of the highest-yield sourcing channels.
-15. Mine your own spending: the vendors on your own (or your employer's) profit-and-loss statement are businesses you already understand.
-16. Many of the best deals are off-market; owners who have never thought about selling can be approached directly.
-17. Other business owners, past sellers, accountants, lawyers, bankers and small-business development centres (which advise retiring owners) are referral sources.
-18. Public records (state business registrations, licences, how long a business has existed) help find older businesses with aging owners.
-19. Brokers are a channel too, but brokered deals are competitive and often priced high; off-market deals give you more room to structure. **[general practice]**
-20. Treat sourcing as a numbers game with a pipeline: many conversations produce a few real targets. **[general practice]**
+### Problem — find the pain that pays
+23. Money moves for urgent, costly pain that the buyer has already paid to fix. Choose problems that are already urgent; don't manufacture urgency.
+24. **Five dead ends:** the person who wants it isn't the payer; aspirational wants; slow bleeds; problems "solved enough" by a workaround; costs nobody can measure.
+25. **The 30-day test:** if nothing much happens when they wait 30 days, it's optional ("dessert"); if waiting costs cash, reputation or sleep, it's "oxygen".
+26. **Receipts:** look for buyers who already pay for this problem (often a vendor they tolerate). Without receipts you must make two sales: that the problem is worth money, and that you're the answer.
+27. **Cost of delay:** weekly lost revenue, compounding reputation damage, deadlines with penalties. Write the **oxygen statement**: "my customer loses $X every week they don't fix Y" — and test it on real customers.
 
-## 4. Talking to owners
+### Product — cut the menu
+28. A product is a promise that the pain ends. When the right buyer doesn't buy, fix the offer before blaming sales.
+29. **Five parts of an offer:** promise, scope, speed, certainty, small trade-off. Fit it in one sentence: who, which pain, what outcome, by when, what's in and what's out.
+30. **Kill your zombies:** keep growing lines, keep stable lines only if profitable and systematized, kill declining lines; kill anything taking far more time than the revenue it brings, confusing positioning, or needing a different culture.
+31. **Time to relief, not time to completion:** design a fast first win; show value before purchase where you can.
+32. **Cut features and customization:** start from the outcome, keep the minimum, name what's excluded (the anti-sale), keep a not-to-build list, offer a small fixed menu.
+33. **Be different, not better (NERF):** Narrow the customer, Expand everything that customer needs, Remove what isn't the point, Flip an industry default.
+34. **Strategically unscalable:** repeatable delivery first, then small memorable touches ("magic moments") at the edges.
 
-21. Lead with respect and shared ground: you are a fellow operator who wants to continue what they built, not a raider.
-22. Find out **why** the owner might sell. Common types: the retiring owner, the owner whose children don't want the business, and the burned-out owner. Motivation shapes the deal.
-23. Ask about legacy, employees and the owner's next chapter before price; those answers tell you which terms they care about.
-24. Follow up patiently. Retiring owners often take many touches over months; letters plus calls work better than one email. **[general practice]**
+## Work
 
-## 5. Valuation
+### Profit — pay yourself first
+35. Businesses die of cash timing and avoided decisions, not slow growth.
+36. **Seven cash leaks:** margin drift, never-renegotiated vendors, old receivables, unused subscriptions, needless refunds, an underpaid owner, no dashboard.
+37. **Working capital:** cash tied up ≈ daily revenue × days to collect. Collect faster, hold less stock, pay suppliers on standard terms; renegotiate the biggest vendors first, calmly and on the facts.
+38. **Market replacement salary:** carry what it would cost to hire someone to do your job as an expense, always. The book gives owner-pay and profit targets by revenue band (e.g., ~15% profit at $0.5–1M, ~20% from $3M).
+39. **Cash flow ratio:** share of revenue collected before the work. Above 70% healthy, 40–70% exposed, below 40% an emergency.
+40. **Monthly three-month P&L review:** one bad month is noise, two a pattern, three a fire; revenue up with margin down means growing broke.
+41. **Lock in revenue:** paid before the work (retainers, prepaid packages), customers who come back (win-backs, longer terms), and income that doesn't need you (licensing, referral fees).
+42. **13-week cash flow** reviewed weekly, a 5–7 number **CEO dashboard**, and **two oars**: one money metric paired with one quality/retention metric. Hire finance help by stage (bookkeeper → accountant → fractional CFO → CFO).
 
-25. Most small businesses are priced as a **multiple of seller's discretionary earnings (SDE)**: profit plus the owner's pay and genuine one-off or personal costs.
-26. Typical small "Main Street" multiples sit low (roughly 2–3× SDE is often quoted as average); larger, cleaner businesses are priced on EBITDA at higher multiples. **[general practice]**
-27. Never apply an EBITDA multiple to SDE. SDE still includes the owner's salary; a buyer who must hire a manager has to subtract that cost first.
-28. Scrutinize **add-backs**. Each one must be documented and truly non-recurring or personal; an aggressive add-back schedule is a red flag.
-29. "Cash the owner doesn't report" is not earnings you can buy, borrow against or defend. Value only what the records prove. **[general practice]**
-30. The asking price is the start of a conversation; real deals often close well below it once the numbers are recast.
+### Pitch — make the sale before the call
+43. The founder's close rate caps growth. **Ceiling math:** close rate × proposals one person can handle × deal size; a team at a lower close rate and higher volume beats one perfect closer.
+44. Two traps: all selling lives in the founder; or a sales team with no repeatable system.
+45. **Move trust upstream:** most trust is built before contact (reviews, site, referrals, case studies); the call should mostly confirm.
+46. **Four sales assets:** a proof vault (specific, named, numeric, retrievable in seconds), a pitch document (a playbook, not a script), giving-first outreach, and an anti-sales playbook (banned tactics; who you're not for).
+47. **Protector, not predator:** say when it's not a fit, never push people into debt, no fake urgency.
+48. **APPLE:** Avatar already in pain, Prime the gap, Proof stack, Lock the close as an easy decision, Engine simple enough for a new rep.
+49. **90-day sales build:** record and mine calls (two weeks), build the four assets, let the team sell while the owner only coaches (expect the close rate to dip), then track leads, proposals, close rate and revenue every week and fix proof, pitch fit or pushiness.
 
-## 6. Deal structure and financing
+### People — hire to replace yourself
+50. **Ballhog tells** (three or more → you are the problem): redoing delegated work, decisions boomerang to you, seniors doing junior work, surprise resignations, managing feelings more than work.
+51. **A-player signal:** a one-sentence mission, a short creed, values written into the job ad, and a short origin story; make the mission visible and let the careers page warn off the wrong people.
+52. Hire proven people ("outdoor cats"): ask whom they'd bring with them, for numbers before and after their tenure, and for work samples; add a real trial.
+53. **Hiring matrix:** score known, experience, industry, problem set and scale 0–5 each with no 3s; 18/25 or more to hire. A **lineholder** — not the desperate hiring manager — guards the bar.
+54. **Pipeline:** hunt talent daily; many profiles per hire; referrals (fees paid in stages) and niche recruiters for senior roles. Test affordability as a monthly cost for 90 days.
+55. **Protect the culture:** the keeper test (would I fight to keep them?), quick rewards, standards resets, and expect some attrition as you grow.
 
-31. Use other people's money carefully: SBA-backed loans and seller financing can let a buyer put little cash down.
-32. Seller financing aligns incentives: the seller gets paid from the future profits, so they care that the business keeps running.
-33. Earn-outs fit owners who want to stay involved and buyers who doubt a projection; cash at close fits owners who want a clean exit.
-34. Fixed-rate debt is cheaper in real terms when inflation is high, but debt service must still be covered by the business's actual cash flow.
-35. A common SBA starting shape is mostly bank debt, a small seller note and a small buyer equity injection. SBA rules change (notably in 2025), so the current rules must come from a lender. **[general practice]**
-36. Have skin in the game, but never structure a deal whose failure would bankrupt you; know what you personally guarantee.
+### Promote — make them come to you
+56. **The ad trap:** acquisition cost rising faster than lifetime value. Watch ad-dependency and **owned demand %** (organic + referrals + partnerships ÷ revenue; aim for half or more).
+57. **Return on content spend** beats return on ad spend because content builds an asset; document the work you already do instead of inventing content.
+58. **Convert rented attention to owned:** every post gets people onto your list; capture contacts in person; ask for shares and referrals; swap mentions with non-competing partners who serve the same customer.
+59. **Channel ladder:** owned first, then earned, paid last as amplification. One channel under ~$250k revenue; add channels only as revenue grows; kill channels that don't work after six months, cost far more than your best, or need heroics.
+60. **Email health:** revenue per active subscriber and simple open, click, active and unsubscribe benchmarks.
+61. **Owner vs algorithm test:** would demand survive a posting pause, halved ad spend, the owner's absence? Wean off ads gradually.
 
-## 7. Letter of intent and negotiation
+### Process — build it to run without you
+62. The owner is usually the constraint, as a **decision**, **delivery** or **direction** bottleneck.
+63. **Standards install:** document with a short recorded walkthrough covering purpose, a good and a bad example, and the handful of rules that define done; delegate outcomes and a scoreboard number, not steps; then design yourself out.
+64. **Standards with teeth:** a checklist or gate at the point of work, compliance easier than skipping, the "bored teenager" test, fix the video rather than re-explaining, and automate gates where you can.
+65. **Cut, then standardize, then automate** — never automate a step that shouldn't exist.
+66. **Three-speed rhythm:** weekly outcomes, monthly scoreboard review, quarterly "what am I still doing?" review.
 
-37. The LOI is where the economics are really set; most later negotiation only defends what the LOI says. **[general practice]**
-38. Get to an LOI early on a good target; delay invites other buyers and bidding. (Reported from a practitioner applying her method.)
-39. Know your walk-away number and your best alternative before you negotiate; clarity about outcomes gives both sides room to agree.
-40. Trade on terms, not just price: timing, seller note, transition help, earn-out, employee promises and the owner's legacy can matter more to the seller than headline price.
-41. Exclusivity shifts power to the buyer; diligence findings are legitimate grounds to renegotiate. **[general practice]**
+## Net
 
-## 8. Due diligence
+### Predicament — hunt the bottleneck
+67. Owner-dependent businesses sell for far lower multiples than ones that run without the owner (the book contrasts roughly 2–3× with 5–7× earnings).
+68. Name the fears that keep you holding on, and the **optimist lies** that delay action.
+69. **Dependency audit:** log your time in 30-minute blocks; rate tasks by real ROI = (leverage × longevity × enjoyment) ÷ (time × stress); run each through the **delegation kill box** (could someone else do it → have I taught them → have I let them?); circle the three scariest hand-offs.
+70. **Stair-step absence test:** one day, then a week, then two weeks, then a month away; each gap maps back to Profit, Pitch, People, Promote or Process.
+71. **Bottleneck hunter loop:** find the one constraint that would cascade (a big client, a single key person, cash runway, one supplier, one channel), embed to understand it, remove it decisively, hand it to an owner and move on.
 
-42. Verify, don't trust: match tax returns, bank deposits and the P&L. Seller statements are claims until documents confirm them. **[general practice]**
-43. Red flags: the seller withholds information, the add-backs keep growing, cash flow is negative, revenue is concentrated, key staff or licences won't transfer, or the lease is short. **[general practice]**
-44. Check the boring legal plumbing: lease assignment, permits and licences, liens, litigation, employment classification and taxes owed. **[general practice]**
-45. For larger deals a quality-of-earnings review is the independent check that earnings are real and repeatable. **[general practice]**
+### Path — lifestyle, scale or exit
+72. Three games that don't mix: **lifestyle** (profit per hour of your time), **scale** (growth rate and acquisition cost, reinvest everything), **sell** (clean earnings and low owner dependence). Your last 12 months of calendar and bank statements show which one you're really playing.
+73. Pick one and accept its cost; picking two is picking none.
+74. Be ready for a forced transition at any time; before selling, ask whether you'd stay two more years, buy it today, or regret selling; choose buyers carefully.
+75. Re-sort every initiative into keep, pause or kill against the chosen path.
 
-## 9. After the close
+### Protect — design your life before the business does
+76. **Lifer check:** no real time off, blurred hours, relationships in the back seat, identity fused with the business.
+77. **Annual audit** of health, wealth, relationships and time; set a few non-negotiables and put them in the calendar first; give someone the job of defending them.
+78. **Wealth basics:** don't be the business's bank (avoid personal guarantees and top-ups), pay yourself a regular distribution, get legal help before you need it, put agreements in writing and insure.
+79. **Health and relationships:** sleep, movement, community; count the remaining moments with people who matter and schedule them.
 
-46. The real work starts after you buy; returns come from running the business well, not from the purchase.
-47. Don't change much at first: learn, stabilize and keep customers and staff before you optimize. **[general practice]**
-48. Keep the seller close during transition; a staged handover (shadow, work alongside, then run alone) captures what they know as written procedures.
-49. Hire an operator so you are buying a business, not a job. One great hire can halve your problems.
-50. Hire hungry, high-agency people and ask strong candidates whom they would bring with them.
-51. Document the work as procedures so the business can run without you or the seller.
+## The loop
 
-## 10. Contrarian thinking
-
-52. Question the consensus; the crowd's favourite assets are usually priced for it. The opportunity is often where others are bored.
-53. Think critically about every claim, including your own enthusiasm; write down what would have to be true for the deal to work.
-54. Take risks, but measured ones: size bets so that being wrong is survivable.
-55. Ask "am I buying a job?" before every deal; if the business can't pay a manager and still return cash to you, it is a job.
-
-## Sources
-
-Paraphrased from public material; check the originals for exact wording and context.
-
-- CNBC Select, how to buy a business (deal box): https://www.cnbc.com/select/how-to-buy-a-business-codie-sanchez/
-- BiggerPockets Money episode 416 (boring businesses, steps, businesses to avoid): https://www.biggerpockets.com/blog/money-416
-- BiggerPockets interview pages: https://www.biggerpockets.com/blog/?p=153516 , https://www.biggerpockets.com/blog/real-estate-614 , https://www.biggerpockets.com/blog/real-estate-802
-- My Wife Quit Her Job, episode 419 (sourcing via word of mouth and your own P&L, SBA and seller financing): https://mywifequitherjob.com/episode419/
-- Entrepreneur, "gateway-drug businesses": https://www.entrepreneur.com/growing-a-business/how-to-make-your-first-million-i-call-these-gateway-drug/496986
-- Entrepreneur, turning one laundromat into many (owner referrals, SBDC advisers): https://www.entrepreneur.com/money-finance/how-i-turned-one-laundromat-into-24-main-street/482085
-- Entrepreneur profile: https://www.entrepreneur.com/entrepreneurs/she-taught-people-to-become-millionaires-then-she-started-giving-the-advice-no-business-book-dares-to-admit
-- Nasdaq, building wealth buying a surprising business: https://www.nasdaq.com/articles/how-make-extraordinary-wealth-buying-surprising-business-according-codie-sanchez
-- Practitioner write-up applying her method (seller types, green flags, LOI timing, operators): https://pattynever.substack.com/i/141325725/finding-an-operator
-- Podcast analysis of one of her laundromat deals (SDE multiple): https://podpulse.ai/podcast-notes-and-takeaways/david-c-barnett-small-business-and-deal-making-sme-zero-down-codie-sanchez-laundromat-deals-assets-or-liabilities
-- Young and Profiting, episode 319: https://youngandprofiting.com/codie-sanchez-how-to-make-extraordinary-wealth-buying-boring-businesses-e319/
-- Publisher page for *Main Street Millionaire*: https://www.penguinrandomhouse.com/books/748704/main-street-millionaire-by-codie-sanchez/9780593718612/
-- General practice on SBA and seller notes: https://www.bizbuysell.com/blog/sba-seller-financing-updates-2025/ , https://www.projectionhub.com/post/guide-to-seller-notes-and-sba-loans-for-buying-a-business
-- General practice on SDE red flags and LOIs: https://searchfunder.com/post/top-3-sde-red-flags , https://morganandwestfield.com/podcast/how-to-negotiate-the-most-important-clauses-in-your-loi/
+80. Score → pick two → fix for 90 days → rescore. Review the hero question every quarter: where am I still the one everything depends on?
