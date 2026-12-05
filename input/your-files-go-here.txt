@@ -1,0 +1,1 @@
+Put listings, P&Ls, tax-return summaries, LOIs and notes about a target business here. Files in input/ are ignored by git.

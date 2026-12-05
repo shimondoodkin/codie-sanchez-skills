@@ -1,0 +1,10 @@
+{
+  "name": "codie-sanchez-skills",
+  "version": "0.1.0",
+  "description": "Unofficial skill library for buying 'boring' cash-flowing small businesses, inspired by Codie Sanchez's publicly available teaching. 13 skills (12 methods plus a one-chat orchestrator) and 6 agents: deal box, business screen, deal sourcing, owner outreach, valuation, contrarian check, deal structure, negotiation, LOI, due diligence, first 100 days and operator hiring.",
+  "author": {
+    "name": "Shimon Doodkin"
+  },
+  "license": "MIT",
+  "skills": "./skills/"
+}

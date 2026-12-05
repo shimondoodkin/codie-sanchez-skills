@@ -1,0 +1,9 @@
+.claude/
+.DS_Store
+input/*
+!input/your-files-go-here.txt
+output/*
+!output/.gitkeep
+__pycache__/
+*.pyc
+*.local.*

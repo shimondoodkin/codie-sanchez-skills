@@ -1,0 +1,16 @@
+{
+  "name": "codie-sanchez-skills",
+  "interface": {
+    "displayName": "codie-sanchez-skills"
+  },
+  "plugins": [
+    {
+      "name": "codie-sanchez-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
